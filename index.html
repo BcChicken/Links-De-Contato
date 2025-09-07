@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BC Chicken | Restaurante</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --primary-color: #0d1b2a;
+      --secondary-color: #1b263b;
+      --accent-color: #0077ff;
+      --text-color: #ffffff;
+      --text-secondary: #a0a0a0;
+      --highlight-color: #00ff88;
+      --gradient-start: #1d3557;
+      --gradient-end: #457b9d;
+      --whatsapp-green: #25d366; /* Nova variável para o verde do WhatsApp */
+      --whatsapp-dark-green: #128C7E; /* Nova variável para um verde mais escuro do WhatsApp */
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--primary-color);
+      color: var(--text-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      overflow-x: hidden; /* Evita rolagem horizontal */
+    }
+
+    .container {
+      width: 100%;
+      max-width: 450px;
+      background-color: var(--secondary-color);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      animation: fadeIn 1s ease forwards;
+      position: relative; /* Essencial para posicionar as partículas */
+      z-index: 1; /* Garante que o conteúdo do container fique acima das partículas */
+    }
+
+    .header-gradient {
+      height: 8px; /* Aumentado para mais destaque */
+      background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+    }
+
+    .content {
+      padding: 25px;
+      position: relative; /* Garante que o conteúdo fique acima das partículas */
+      z-index: 2;
+    }
+
+    .info-user {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .img-user img {
+      width: 100px; /* Levemente maior */
+      height: 100px; /* Levemente maior */
+      border-radius: 50%;
+      border: 4px solid var(--accent-color); /* Borda mais grossa */
+      object-fit: cover;
+      box-shadow: 0 0 15px #0077ff; /* Sombra para a imagem */
+      transition: transform 0.3s ease;
+    }
+
+    .img-user img:hover {
+      transform: scale(1.05) rotate(5deg); /* Efeito ao passar o mouse */
+    }
+
+    .name-user h1 {
+      font-size: 2.2rem; /* Aumentado para mais impacto */
+      font-weight: 700; /* Mais negrito */
+      background: linear-gradient(90deg, #ffffff, #e0e0e0); /* Gradiente mais suave */
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px; /* Espaçamento entre letras */
+    }
+
+    .name-user span {
+      font-size: 1.1rem; /* Levemente maior */
+      color: var(--accent-color);
+      font-style: italic; /* Itálico para o slogan */
+      display: block; /* Garante que fique em uma nova linha */
+      margin-top: 5px;
+    }
+
+    .destaque {
+      font-size: 1.3rem; /* Aumentado */
+      margin: 35px 0 15px; /* Mais espaçamento */
+      color: var(--text-color);
+      text-align: center; /* Centralizado */
+      position: relative;
+      padding-bottom: 5px;
+    }
+
+    .destaque::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--accent-color);
+      border-radius: 5px;
+    }
+
+    .redes-sociais {
+      display: flex;
+      justify-content: center; /* Centralizado */
+      gap: 25px; /* Espaçamento entre os ícones */
+      margin-bottom: 30px;
+    }
+
+    .box-social {
+      width: 55px; /* Levemente maior */
+      height: 55px; /* Levemente maior */
+      background-color: rgba(255, 255, 255, 0.08); /* Mais visível */
+      border: 2px solid rgba(255, 255, 255, 0.15); /* Borda mais visível */
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem; /* Ícone maior */
+      color: white;
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); /* Transição mais suave */
+      position: relative;
+      overflow: hidden; /* Para o efeito de brilho */
+    }
+
+    .box-social a {
+      text-decoration: none; /* Removido a linha de baixo */
+      color: inherit; /* Herda a cor do pai */
+      display: flex; /* Para centralizar o ícone dentro do link */
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .box-social::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      transform: skewX(-20deg);
+      transition: all 0.5s ease;
+    }
+
+    .box-social:hover::before {
+      left: 100%;
+    }
+
+    .box-social:hover {
+      background-color: rgba(255, 255, 255, 0.2); /* Mais claro ao passar o mouse */
+      transform: translateY(-5px) scale(1.1); /* Efeito de "flutuar" e aumentar */
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); /* Sombra mais pronunciada */
+    }
+
+    /* Hover com cor específica por rede */
+    .box-social.instagram:hover {
+      box-shadow: 0 0 20px #e1306c;
+      color: #e1306c;
+      border-color: #e1306c;
+    }
+
+    .box-social.whatsapp:hover {
+      box-shadow: 0 0 20px var(--whatsapp-green);
+      color: var(--whatsapp-green);
+      border-color: var(--whatsapp-green);
+    }
+
+    .box-social.tiktok:hover {
+      box-shadow: 0 0 20px #69c9d0;
+      color: #69c9d0;
+      border-color: #69c9d0;
+    }
+
+    .btn-area {
+      display: flex;
+      flex-direction: column;
+      gap: 18px; /* Mais espaçamento entre os botões */
+      margin-top: 30px;
+    }
+
+    .btn-link {
+      text-decoration: none;
+      text-align: center;
+      padding: 16px; /* Mais preenchimento */
+      border-radius: 12px; /* Bordas mais arredondadas */
+      color: white;
+      font-weight: bold;
+      font-size: 1.1rem; /* Texto maior */
+      background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .btn-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      z-index: -1;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .btn-link:hover::before {
+      transform: scaleX(1);
+    }
+
+    .btn-link:hover {
+      transform: translateY(-3px); /* Efeito de "levantar" */
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); /* Sombra mais pronunciada */
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(45deg, var(--whatsapp-green), var(--whatsapp-dark-green)); /* Gradiente do WhatsApp */
+      color: #fff; /* Texto branco para contraste */
+      font-weight: 800; /* Mais negrito */
+      box-shadow: 0 0 20px var(--highlight-color); /* Sombra mais intensa */
+      position: relative;
+      overflow: hidden;
+      animation: pulse 2s infinite; /* Animação de pulso */
+    }
+
+    .btn-whatsapp:hover {
+      transform: scale(1.03); /* Aumenta um pouco mais ao passar o mouse */
+      box-shadow: 0 0 30px var(--highlight-color); /* Sombra ainda mais intensa */
+      animation: none; /* Para a animação de pulso ao passar o mouse */
+    }
+
+    .btn-whatsapp::after {
+      content: '🚀 Peça Agora!'; /* Texto persuasivo */
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: all 0.3s ease;
+      font-size: 1.2rem;
+      color: #fff;
+      text-shadow: 0 0 5px rgba(0,0,0,0.5);
+    }
+
+    .btn-whatsapp:hover::after {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.05);
+    }
+
+    .btn-whatsapp span {
+      transition: opacity 0.3s ease;
+    }
+
+    .btn-whatsapp:hover span {
+      opacity: 0;
+    }
+
+    /* Galeria de imagens */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); /* Responsivo */
+      gap: 12px; /* Mais espaçamento */
+      margin: 40px 0; /* Mais espaçamento */
+      animation: zoomIn 0.8s ease forwards;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 12px; /* Bordas mais arredondadas */
+      object-fit: cover;
+      height: 120px; /* Levemente maior */
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .gallery img:hover {
+      transform: scale(1.08) rotate(2deg); /* Efeito mais dinâmico */
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      z-index: 10; /* Garante que a imagem em hover fique por cima */
+    }
+
+    iframe {
+      border-radius: 15px; /* Bordas mais arredondadas */
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); /* Sombra mais pronunciada */
+      margin-top: 25px;
+      border: none; /* Remove a borda padrão do iframe */
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px; /* Mais preenchimento */
+      font-size: 0.95rem; /* Levemente maior */
+      color: var(--text-secondary);
+      margin-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05); /* Linha divisória */
+    }
+
+    footer iframe {
+      margin-top: 15px;
+      box-shadow: none; /* Remove sombra do iframe no footer */
+    }
+
+    /* Animações */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7);
+      }
+      70% {
+        transform: scale(1.02);
+        box-shadow: 0 0 0 15px rgba(0, 255, 136, 0);
+      }
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(0, 255, 136, 0);
+      }
+    }
+
+    /* Estilos para as partículas de fundo */
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none; /* Garante que as partículas não interfiram com cliques */
+      z-index: 0; /* Fica atrás do conteúdo */
+      overflow: hidden; /* Esconde partículas que saem da área */
+    }
+
+    .particle {
+      position: absolute;
+      background-color: rgba(255, 255, 255, 0.1); /* Cor branca translúcida */
+      border-radius: 50%; /* Formato circular */
+      animation: float 10s infinite ease-in-out; /* Animação de flutuação */
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) translateX(0); opacity: 0.5; }
+      50% { transform: translateY(-20px) translateX(10px); opacity: 0.8; }
+      100% { transform: translateY(0) translateX(0); opacity: 0.5; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-gradient"></div>
+
+    <div class="content">
+      <!-- Cabeçalho -->
+      <div class="info-user">
+        <div class="img-user">
+          <img src="WhatsApp Image 2025-05-28 at 13.10.25.jpeg" alt="Logo BC Chicken">
+        </div>
+        <div class="name-user">
+          <h1>BC Chicken</h1>
+          <span>Crocância que se apaixona, sabor que vicia!</span>
+        </div>
+      </div>
+
+      <!-- Redes sociais -->
+      <div class="destaque">Conecte-se Conosco!</div>
+      <div class="redes-sociais">
+        <a class="box-social instagram" href="https://www.instagram.com/bcchicken.2023?utm_source=ig_web_button_share_sheet&igsh=bm8yemRpbXhlNnpp" target="_blank" aria-label="Instagram BC Chicken"><i class="fab fa-instagram"></i></a>
+        <a class="box-social whatsapp" href="https://wa.me/554796461335" target="_blank" aria-label="WhatsApp BC Chicken"><i class="fab fa-whatsapp"></i></a>
+        <a class="box-social tiktok" href="https://www.tiktok.com/" target="_blank" aria-label="TikTok BC Chicken"><i class="fab fa-tiktok"></i></a>
+      </div>
+
+      <!-- Botões -->
+      <div class="btn-area">
+        <a href="https://wa.me/554796461335" class="btn-link btn-whatsapp" target="_blank"><span>Pedir no WhatsApp</span></a>
+        <a href="https://pedido.anota.ai/loja/bc-chicken?f=ms" class="btn-link" target="_blank">Ver Cardápio Completo</a>
+      </div>
+
+      <!-- Galeria -->
+      <div class="destaque">Nossas Delícias</div>
+      <div class="gallery">
+        <img src="img1.jpeg" alt="Frango crocante">
+        <img src="img2.jpeg" alt="Frango tare">
+        <img src="img3.jpeg" alt="batata-frango-cebola">
+      </div>
+
+      <!-- Google Maps -->
+      <div class="destaque">Onde a Magia Acontece</div>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3539.8285390955163!2d-48.639508523685474!3d-27.098497376460837!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94d8c96f109c7b41%3A0x7cce9bc0a7f9c547!2sR.%20Peru%2C%20270%20-%20Na%C3%A7%C3%B5es%2C%20Balne%C3%A1rio%20Cambori%C3%BA%20-%20SC%2C%2088338-105%2C%20Brasil!5e0!3m2!1spt-BR!2sbr!4v1718300000000!5m2!1spt-BR!2sbr"
+        width="100%" height="250" style="border:0;"
+        allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Localização BC Chicken no Google Maps">
+      </iframe>
+
+    </div>
+
+    <!-- Spotify Embed -->
+    <footer>
+      <span>Estamos ouvindo enquanto preparamos seu frango 🍗</span>
+      <iframe
+        style="border-radius:12px"
+        src="https://open.spotify.com/embed/track/6JV2JOEocMgcZxYSZelKcc?utm_source=generator"
+        width="100%" height="80"
+        frameBorder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+        title="Música ambiente BC Chicken"></iframe>
+    </footer>
+  </div>
+
+  <script>
+    // Script para adicionar partículas de fundo dinamicamente
+    const container = document.querySelector('.container');
+    const particlesContainer = document.createElement('div');
+    particlesContainer.classList.add('particles');
+    container.prepend(particlesContainer); // Adiciona antes do conteúdo
+
+    function createParticle() {
+      const particle = document.createElement('div');
+      particle.classList.add('particle');
+      particlesContainer.appendChild(particle);
+
+      const size = Math.random() * 10 + 5; // Tamanho entre 5px e 15px
+      particle.style.width = `${size}px`;
+      particle.style.height = `${size}px`;
+
+      const x = Math.random() * 100; // Posição X em %
+      const y = Math.random() * 100; // Posição Y em %
+      particle.style.left = `${x}%`;
+      particle.style.top = `${y}%`;
+
+      const duration = Math.random() * 10 + 5; // Duração da animação entre 5s e 15s
+      particle.style.animationDuration = `${duration}s`;
+      particle.style.animationDelay = `-${Math.random() * duration}s`; // Atraso para animações diferentes
+
+      // Remover partícula após a animação para evitar acúmulo
+      particle.addEventListener('animationend', () => {
+        particle.remove();
+        createParticle(); // Cria uma nova partícula para manter o fluxo
+      });
+    }
+
+    // Criar algumas partículas iniciais
+    for (let i = 0; i < 20; i++) { // Número de partículas iniciais
+      createParticle();
+    }
+  </script>
+</body>
+</html>
